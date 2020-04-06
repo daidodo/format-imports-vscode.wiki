@@ -103,7 +103,13 @@ means that:
 There is a special case when `regex` is `undefined` and `subGroups` contains `{}`, e.g.:
 
 ```json
-"groupRules": [..., ["^a", {}, "^b"], ...]
+"groupRules": [["^a", {}, "^b"]]
+```
+
+equals to
+
+```json
+"groupRules": [{ "subGroups": ["^a", {}, "^b"] }]
 ```
 
 It's still a fall-back group but the order of imports is adjusted by `subGroups`.
