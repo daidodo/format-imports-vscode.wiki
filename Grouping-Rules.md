@@ -52,8 +52,38 @@ is equal to
 ```
 
 ### Special Groups
-#### Fall-back Group
-`{}` 
+#### Fall-back Group: `{}`
+When neither `regex` nor `subGroups` is defined, a group is a fall-back group. It exists even if you don't define it explicitly in your `groupRules`, and is at the end by default. E.g. `"groupRules": ["abc"]` is the same as `"groupRules": ["abc", {}]`.
+
+If both `regex` and `subGroups` are defined in a group, it's possible that some imports match `regex` but none of the `subGroups`. In that case, a fall-back sub-group will be created. E.g.
+
+```json
+"groupRules": [{ "regex": "^[ab]", "subGroups": ["^a"] }]
+```
+
+is equal to
+
+
+```json
+"groupRules": [{ "regex": "^[ab]", "subGroups": ["^a", {}] }]
+```
+
+When `{}` appears on top level, it accepts any _non-script_ imports that don't match any other groups. E.g. `"groupRules": ["^a", {}, "^b"]` means that:
+* Non-script imports with path starting with `a` belong to the _first_ group.
+* Non-script imports with path starting with `b` belong to the _third_ group.
+* Any other non-script imports belong to the _second_ group.
+
+When `{}` appears in a `subGroups`, it accepts any imports falling into the parent group but any other sub-groups. E.g.
+
+```json
+"groupRules": [{ "regex": "^[abc]", "subGroups": ["^a", {}, "^b"] }]
+```
+
+means that:
+* Imports with path starting with `a` are in the _beginning_.
+* Imports with path starting with `b` are in the _end_.
+* Any other imports (starting with `c`) are in the _middle_.
+
 
 ```ts
 interface Configuration {
