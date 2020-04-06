@@ -145,7 +145,7 @@ is the same as
 "groupRules": [{ "flag": "scripts", "regex": "^[ab]", "subGroups": [{}, "^a"] }]
 ```
 
-_Note: A sub-group inherits `flag` from its parent if `flag` is `undefined`.
+_Note: A sub-group inherits `flag` from its parent if `flag` is `undefined`._
 
 ### Examples
 In addition to the examples listed in [README.md](https://github.com/daidodo/tsimportsorter/blob/master/README.md), here are more about script imports:
