@@ -42,13 +42,13 @@ is equal to
 A grouping rule with only `subGroups` can be written as an array, e.g.:
 
 ```json
-"groupRules": [["abc"]]
+"groupRules": [["a", "b", "c"]]
 ```
 
 is equal to
 
 ```json
-"groupRules": [{ "subGroups": ["abc"] }]
+"groupRules": [{ "subGroups": ["a", "b", "c"] }]
 ```
 
 ### Special Groups
