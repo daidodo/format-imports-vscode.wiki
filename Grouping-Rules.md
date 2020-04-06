@@ -26,7 +26,34 @@ This defines sub-groups as well as their sorting order. Please note there are no
 
 It can be `undefined` if you don't need sub-groups and all imports will be sorted by predefined rules based on import paths.
 
+### Abbreviation
+A grouping rule with only `regex` can be written as a string, e.g.:
 
+```json
+"groupRules": ["abc"]
+```
+
+is equal to
+
+```json
+"groupRules": [{ "regex": "abc" }]
+```
+
+A grouping rule with only `subGroups` can be written as an array, e.g.:
+
+```json
+"groupRules": [["abc"]]
+```
+
+is equal to
+
+```json
+"groupRules": [{ "subGroups": ["abc"] }]
+```
+
+### Special Groups
+#### Fall-back Group
+`{}` 
 
 ```ts
 interface Configuration {
