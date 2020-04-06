@@ -10,7 +10,7 @@ If it's `'scripts'`, then this group accepts only script imports, e.g. `import '
 
 If it's `undefined`, then this group accepts non-script imports (for top groups), or inherits from the parent group (for sub-groups).
 
-_There is a hidden option `'all'`, but use it only when you really want to mix script and non-script imports together._
+_There is a hidden option `'all'` used internally. You shouldn't use it unless you really want to mix script and non-script imports together._
 
 #### `regex`
 Can be any string or `undefined`.
