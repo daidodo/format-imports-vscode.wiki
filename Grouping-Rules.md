@@ -117,7 +117,7 @@ It's still a fall-back group but the order of imports is adjusted by `subGroups`
 When there are multiple top level fall-back groups, the first one will win. Similarly, if there are multiple fall-back sub-groups within a group, the first one wins.
 
 #### Fall-back Group for scripts: `{ "flag": "scripts" }`
-This fall-back group accepts only script imports, e.g. `import 'some/scripts;`, that don't fall into any other groups. All other features from `{}` apply to it except one thing: it's at the beginning by default. E.g.:
+This fall-back group accepts only script imports, e.g. `import 'some/scripts;`, that don't fall into any other groups. All other features from `{}` apply to it except one: it's at the beginning by default. E.g.:
 
 ```json
 "groupRules": [{ "flag": "scripts", "regex": "^a" }]
