@@ -12,7 +12,8 @@ interface SortRules {
 }
 ```
 
-*import-sorter.json* example:
+_import-sorter.json_ example:
+
 ```json
 {
   "sortRules": {
@@ -33,7 +34,7 @@ A segment is a collection of characters with a sorting rule. Currently, there ar
 - `"az"`: Lower-case letters (`[a-z]`) sorted alphabetically.
 - `"AZ"`: Upper-case letters(`[A-Z]`) sorted alphabetically.
 - `"aA"`: Both case letters (`[a-zA-Z]`) sorted case-insensitively and lower case first in case of a tie (`'a' < 'A' < 'b' < 'B' < ...`).
-- `"Aa"`: Both case letters (`[a-zA-Z]`)sorted case-insensitively and upper case first in case of a tie (`'A' < 'a' < 'B' < 'b' < ...`).
+- `"Aa"`: Both case letters (`[a-zA-Z]`) sorted case-insensitively and upper case first in case of a tie (`'A' < 'a' < 'B' < 'b' < ...`).
 - `"_"` - Chars of ASCII from 91 to 96, i.e. `[`, `\`, `]`, `^`, `_`, `` ` ``(backtick), sorted alphabetically.
 
 #### Case Sensitivity
@@ -59,7 +60,7 @@ This is the default sorting rule for both paths and names in JS/TS Import Sorter
 - Strings are compared case-insensitively, and upper case goes first in case of a tie.
 - `[`, `\`, `]`, `^`, `_`, `` ` ``(backtick) are behind letters (`[a-zA-Z]`).
 
-This is also widely used, e.g. as default (`"case-insensitive"`) in [TSLint Rule: ordered-imports](https://palantir.github.io/tslint/rules/ordered-imports/). A sorted example is `['A', 'a', 'B', 'b', '_']`.
+This is also widely used, e.g. as the default option (`"case-insensitive"`) in [TSLint Rule: ordered-imports](https://palantir.github.io/tslint/rules/ordered-imports/). A sorted example is `['A', 'a', 'B', 'b', '_']`.
 
 #### `["az", "_", "AZ"]`
 
@@ -75,28 +76,31 @@ This corresponds to `"lowercase-first"` in [TSLint Rule: ordered-imports](https:
 
 This corresponds to `"lowercase-last"` in [TSLint Rule: ordered-imports](https://palantir.github.io/tslint/rules/ordered-imports/).
 
-This also the fall-back rule for `undefined`, `null`, `[]` or any malformed rules.
+This is also the **fall-back rule** for `undefined`, `null`, `[]` or any malformed rules.
 
 A sorted example is `['A', 'B', '_', 'a', 'b']`.
 
 ### Incomplete Rule
+
 JS/TS Importer Sorter will try to complete sorting rules by appending missing segments in the end.
 
 For example, `["az", "_"]` will be padded with `"AZ"` in the end, and equals to `["az", "_", "AZ"]`.
 
-But JS/TS Importer Sorter will give up and use *fall-back rule* if there is uncertainty. For example, `["az"]` can't be completed as the order between `"_"` and `"AZ"` is unknown.
+But JS/TS Importer Sorter will give up on a rule and use _fall-back rule_ if there is uncertainty. For example, `["az"]` can't be completed as the order between `"_"` and `"AZ"` is unknown.
 
-Here are some examples of incomplete but meaningful rules:
-* `["az", "_"]` => `["az", "_", "AZ"]`
-* `["AZ", "_"]` => `["AZ", "_", "az"]`
-* `["Aa"]` => `["Aa", "_"]`
-* `["aA"]` => `["aA", "_"]`
+Here are some incomplete but meaningful rules:
+
+- `["az", "_"]` => `["az", "_", "AZ"]`
+- `["AZ", "_"]` => `["AZ", "_", "az"]`
+- `["Aa"]` => `["Aa", "_"]`
+- `["aA"]` => `["aA", "_"]`
 
 ### Overlapped Rule
+
 When segments overlap each other in a rule, the one that appears first takes effect.
 
-For example, `["aA", "az"]` is equal to `["aA"]` because `"az"` is overlapped by previous `"aA"`.
+For example, `["aA", "az"]` is equal to `["aA"]` because `"az"` is covered by previous `"aA"`.
 
-`["az", "aA"]` is equal to `["az", "AZ"]` because the lower-case part is overlapped, but upper-case part not.
+`["az", "aA"]` is equal to `["az", "AZ"]` because the lower-case part of `"aA"` is overlapped, but the upper-case part not.
 
-JS/TS Importer Sorter tolerates overlapped rules for better user experience but you should never define such rules.
+JS/TS Importer Sorter tolerates overlapped rules for better user experience but you shouldn't use them in your projects.
