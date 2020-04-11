@@ -1,5 +1,10 @@
 `groupRules` is an array of grouping rules used to group and sort imports.
 
+There are two types of imports following different rules:
+
+- script import, e.g. `import 'some/scripts';`;
+- non-script imports, e.g. `import React, { FC } from 'react';`
+
 ### Grouping Rule
 
 A grouping rule consists of the following fields:
@@ -8,9 +13,9 @@ A grouping rule consists of the following fields:
 
 Can be `"scripts"` or `undefined`.
 
-If it's `"scripts"`, then this group accepts only script imports, e.g. `import 'some/scripts';`.
+If `flag` is `"scripts"`, then this group accepts only script imports. By default, script imports are in the first group if you don't explicitly define rules for them in `groupRules`.
 
-If it's `undefined`, then this group accepts non-script imports (for top groups), or inherits from the parent group (for sub-groups).
+If `flag` is `undefined`, then this group accepts only non-script imports (for top level groups), or inherits from the parent group (for sub-groups).
 
 _There is a hidden option `"all"` used internally. You shouldn't use it unless you really want to mix script and non-script imports together._
 
