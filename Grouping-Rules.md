@@ -33,7 +33,7 @@ Can be an array of grouping rules or `undefined`.
 
 This defines sub-groups as well as their sorting order. Please note there are no blank lines between sub-groups.
 
-It can be `undefined` if you don't need sub-groups and all imports will be sorted by predefined rules based on import paths.
+It can be `undefined` if you don't need sub-groups and all imports will be sorted by sorting rules defined in `sortRules`. ([Wiki](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules))
 
 ### Abbreviation
 
