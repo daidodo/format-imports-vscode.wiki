@@ -2,8 +2,8 @@
 
 There are two types of imports following different rules:
 
-- script import, e.g. `import 'some/scripts';`;
-- non-script imports, e.g. `import React, { FC } from 'react';`
+- script imports, e.g. `import 'some/scripts'`;
+- non-script imports, e.g. `import React, { FC } from 'react'`.
 
 ### Grouping Rule
 
@@ -13,9 +13,9 @@ A grouping rule consists of the following fields:
 
 Can be `"scripts"` or `undefined`.
 
-If `flag` is `"scripts"`, then this group accepts only script imports. By default, script imports are in the first group if you don't explicitly define rules for them in `groupRules`.
+If `flag` is `"scripts"`, then this group accepts only _script_ imports. By default, script imports are in the first group if you don't explicitly define rules for them.
 
-If `flag` is `undefined`, then this group accepts only non-script imports (for top level groups), or inherits from the parent group (for sub-groups).
+If `flag` is `undefined`, then this group accepts only _non-script imports_ (for top level groups), or inherits from the parent group (for sub-groups).
 
 _There is a hidden option `"all"` used internally. You shouldn't use it unless you really want to mix script and non-script imports together._
 
@@ -23,7 +23,7 @@ _There is a hidden option `"all"` used internally. You shouldn't use it unless y
 
 Can be any string or `undefined`.
 
-This is the regular expression pattern to match import paths to determine if the imports fall into this group.
+This is the regular expression pattern to match import paths to determine if an import falls into this group.
 
 It can be `undefined` if you don't want to repeat all patterns already defined in `subGroups`, i.e. imports matching one of `subGroups` will fall into this group automatically.
 
@@ -33,7 +33,7 @@ Can be an array of grouping rules or `undefined`.
 
 This defines sub-groups as well as their sorting order. Please note there are no blank lines between sub-groups.
 
-It can be `undefined` if you don't need sub-groups and all imports will be sorted by sorting rules defined in `sortRules`. ([Wiki](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules))
+It can be `undefined` if you don't need sub-groups and imports within the group will be sorted by [Sorting Rules](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules).
 
 ### Abbreviation
 
@@ -77,6 +77,20 @@ is the same as
 "groupRules": ["abc", {}]
 ```
 
+When `{}` appears on top level, it accepts only _non-script_ imports that don't match any other groups. E.g.
+
+```json
+"groupRules": ["^a", {}, "^b"]
+```
+
+means that:
+
+- Non-script imports with path starting with `'a'` belong to the _first_ group.
+- Non-script imports with path starting with `'b'` belong to the _third_ group.
+- Any other non-script imports belong to the _second_ group.
+
+#### Fall-back Sub-group
+
 If both `regex` and `subGroups` are defined in a group, it's possible that some imports match `regex` but none of the `subGroups`. In that case, a fall-back sub-group will be created. E.g.
 
 ```json
@@ -89,19 +103,7 @@ is equal to
 "groupRules": [{ "regex": "^[ab]", "subGroups": ["^a", {}] }]
 ```
 
-When `{}` appears on top level, it accepts any _non-script_ imports that don't match any other groups. E.g.
-
-```json
-"groupRules": ["^a", {}, "^b"]
-```
-
-means that:
-
-- Non-script imports with path starting with `a` belong to the _first_ group.
-- Non-script imports with path starting with `b` belong to the _third_ group.
-- Any other non-script imports belong to the _second_ group.
-
-When `{}` appears in `subGroups`, it accepts any imports falling into the parent group but any other sub-groups. E.g.
+When `{}` appears in `subGroups`, it accepts imports falling into the parent group but none of the other sub-groups. E.g.
 
 ```json
 "groupRules": [{ "regex": "^[abc]", "subGroups": ["^a", {}, "^b"] }]
@@ -109,9 +111,11 @@ When `{}` appears in `subGroups`, it accepts any imports falling into the parent
 
 means that:
 
-- Imports with path starting with `a` are at the _beginning_.
-- Imports with path starting with `b` are at the _end_.
-- Any other imports (starting with `c`) are in the _middle_.
+- Imports with path starting with `'a'` are at the _beginning_.
+- Imports with path starting with `'b'` are at the _end_.
+- Any other imports (within the group) are in the _middle_.
+
+#### Customized Fall-back Group
 
 There is a special case when `regex` is `undefined` and `subGroups` contains `{}`, e.g.:
 
@@ -125,13 +129,13 @@ equals to
 "groupRules": [{ "subGroups": ["^a", {}, "^b"] }]
 ```
 
-It's still a fall-back group but the order of imports is adjusted by `subGroups`.
+It's still a top level fall-back group but the order of imports is adjusted by `subGroups`.
 
 When there are multiple top level fall-back groups, the first one will win. Similarly, if there are multiple fall-back sub-groups within a group, the first one wins.
 
 #### Fall-back Group for scripts: `{ "flag": "scripts" }`
 
-This fall-back group accepts only script imports, e.g. `import 'some/scripts;`, that don't fall into any other groups. All other features from `{}` apply to it except one: it's at the beginning by default. E.g.:
+This fall-back group accepts only script imports that don't fall into any other groups. All other features from `{}` apply to it except one: it's at the beginning by default. E.g.:
 
 ```json
 "groupRules": [{ "flag": "scripts", "regex": "^a" }]
@@ -148,7 +152,7 @@ which means:
 - All script imports starting with `a` belong to the _second_ group.
 - Any other script imports belong to the _first_ group.
 
-Also a fall-back sub-group is implicitly created in the following example and it's at the beginning:
+Also a fall-back sub-group is implicitly created in the following example and it's at the _beginning_:
 
 ```json
 "groupRules": [{ "flag": "scripts", "regex": "^[ab]", "subGroups": ["^a"] }]
@@ -164,9 +168,115 @@ _Note: A sub-group inherits `flag` from its parent if `flag` is `undefined`._
 
 ### Examples
 
-In addition to the examples listed in [README.md](https://github.com/daidodo/tsimportsorter/blob/master/README.md#grouping-rules), here are more about script imports:
+#### Ex. 1: All in one group
 
-#### Ex. 1: Custom groups for scripts
+```json
+"groupRules": []  // or null
+```
+
+#### Ex. 2: Custom groups
+
+```json
+"groupRules": ["^a", "^b"]
+```
+
+Will produce:
+
+```typescript
+import A from "axx"; // Group "^a"
+
+import B from "bxx"; // Group "^b"
+
+import X from "xxx"; // Fall-back group
+```
+
+_Note:_
+
+- _Fall-back group is at the end by default._
+
+#### Ex. 3: Reorder fall-back group
+
+```json
+"groupRules": ["^a", {}, "^b"]
+```
+
+Will produce:
+
+```typescript
+import A from "axx"; // Group "^a"
+
+import X from "xxx"; // Fall-back group
+
+import B from "bxx"; // Group "^b"
+```
+
+#### Ex. 4: Sub-groups
+
+You can adjust the order of imports within a group via sub-groups.
+
+```json
+"groupRules": [["^b", "^a"], "^c"]
+```
+
+Will produce:
+
+```typescript
+// Group ["^b", "^a"]
+import B from "bxx"; // Sub-group "^b"
+import A from "axx"; // Sub-group "^a"
+
+import C from "cxx"; // Group "^c"
+
+import X from "xxx"; // Fall-back group
+```
+
+#### Ex. 5: Fall-back sub-group
+
+```json
+"groupRules": [
+  { "regex": "^[ab]", "subGroups":["^b"] },
+]
+```
+
+Will produce:
+
+```typescript
+// Group "^[ab]"
+import B from "bxx"; // Sub-group "^b"
+import A from "axx"; // Fall-back sub-group
+
+import X from "xxx"; // Fall-back group
+```
+
+_Note:_
+
+- _Fall-back sub-group is at the end of the parent group by default._
+- _Fall-back group is at the end by default._
+
+#### Ex. 6: Reorder fall-back sub-group
+
+```json
+"groupRules": [
+  { "regex": "^[abc]", "subGroups":["^a", {}, "^b"] },
+]
+```
+
+Will produce:
+
+```typescript
+// Group "^[abc]"
+import A from "axx"; // Sub-group "^a"
+import C from "cxx"; // Fall-back sub-group
+import B from "bxx"; // Sub-group "^b"
+
+import X from "xxx"; // Fall-back group
+```
+
+_Note:_
+
+- _Fall-back group is at the end by default._
+
+#### Ex. 7: Custom groups for scripts
 
 ```json
 "groupRules": [
@@ -187,7 +297,7 @@ import "axx"; // Group "^a"
 
 _Note: Fall-back group for scripts is at the beginning by default._
 
-#### Ex. 2: Reorder fall-back group for scripts
+#### Ex. 8: Reorder fall-back group for scripts
 
 ```json
 "groupRules": [
@@ -207,7 +317,7 @@ import "cxx"; // Fall-back group
 import "axx"; // Group "^a"
 ```
 
-#### Ex. 3: Sub-groups for scripts
+#### Ex. 9: Sub-groups for scripts
 
 ```json
 "groupRules": [
@@ -226,7 +336,7 @@ import "axx"; // Sub-group "^a"
 import "cxx"; // Group "^c"
 ```
 
-#### Ex. 4: Fall-back sub-group for scripts
+#### Ex. 10: Fall-back sub-group for scripts
 
 ```json
 "groupRules": [
