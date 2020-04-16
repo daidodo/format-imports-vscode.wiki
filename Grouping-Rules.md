@@ -27,6 +27,14 @@ This is the regular expression pattern to match import paths to determine if an 
 
 It can be `undefined` if you don't want to repeat all patterns already defined in `subGroups`, i.e. imports matching one of `subGroups` will fall into this group automatically.
 
+#### `sort`
+
+Can be [SortRules](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules) or `undefined`.
+
+This defines the sorting rules for import paths and names within the group.
+
+If it's `undefined`, this group will inherit sorting rules from its parent group, or the global `sortRules` setting.
+
 #### `subGroups`
 
 Can be an array of grouping rules or `undefined`.
@@ -358,3 +366,20 @@ _Notes:_
 
 - _Fall-back group for scripts is at the beginning by default._
 - _Fall-back sub-group for scripts is at the beginning of the parent group by default._
+
+#### Ex. 11: Group with custom sorting rules
+
+```json
+"sortRules": { "name": ["az", "AZ"] },
+"groupRules": [
+  { "regex": "^a", "sort": { "names": ["AZ", "az"] } },
+]
+```
+
+Will produce:
+
+```ts
+import { A, a } from "a"; // Group "^a" with sorting rule ["AZ", "az"] for names
+
+import { b, B } from "b"; // Fall-back group with sorting rule ["az", "AZ"] for names
+```
