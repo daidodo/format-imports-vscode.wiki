@@ -1,4 +1,4 @@
-`sortRules` defines two things:
+Sorting rules define two things:
 
 - How to sort import paths within a group/sub-group;
 - How to sort imported names within an import statement.
@@ -12,7 +12,7 @@ interface SortRules {
 }
 ```
 
-_import-sorter.json_ example:
+You can define global sorting rules which apply to all groups:
 
 ```json
 {
@@ -20,6 +20,22 @@ _import-sorter.json_ example:
     "paths": ["_", "aA"],
     "names": ["_", "aA"]
   }
+}
+```
+
+And you can also define group level sorting rules which apply to a group and its sub-groups:
+
+```json
+{
+  "groupRules": [
+    {
+      "regex": "^[@]",
+      "sort": {
+        "paths": ["AZ", "az"],
+        "names": ["AZ", "az"]
+      }
+    }
+  ]
 }
 ```
 
