@@ -3,7 +3,10 @@ Sorting rules define two things:
 - How to sort import paths within a group/sub-group;
 - How to sort imported names within an import statement.
 
-_Note that sub-groups are sorted in the order defined in `groupRules`. ([Wiki](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules))_
+_Note:_
+
+- _Sorting rules apply only to imports within a group or sub-groups._
+- _The order for groups or sub-groups are defined in `groupRules`. ([Wiki](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules))_
 
 ```ts
 interface SortRules {
@@ -12,31 +15,27 @@ interface SortRules {
 }
 ```
 
-You can define global sorting rules which apply to all groups:
+You can define global sorting rules for all groups in `sortRules`:
 
 ```json
-{
-  "sortRules": {
-    "paths": ["_", "aA"],
-    "names": ["_", "aA"]
-  }
+"sortRules": {
+  "paths": ["_", "aA"],
+  "names": ["_", "aA"]
 }
 ```
 
-And you can also define group level sorting rules which apply to a group and its sub-groups:
+And you can define sorting rules for only one group in `groupRules`:
 
 ```json
-{
-  "groupRules": [
-    {
-      "regex": "^[@]",
-      "sort": {
-        "paths": ["AZ", "az"],
-        "names": ["AZ", "az"]
-      }
+"groupRules": [
+  {
+    "regex": "^[@]",
+    "sort": {
+      "paths": ["AZ", "az"],
+      "names": ["AZ", "az"]
     }
-  ]
-}
+  }
+]
 ```
 
 ### Sorting Rule
@@ -45,7 +44,7 @@ A `SortRule` is either `"none"`, or an array of **segment**s.
 
 #### `"none"`
 
-If you set `paths` to `"none"`, import statements will not be sorted by their paths.
+If you set `paths` to `"none"`, import statements will not be sorted.
 
 If you set `names` to `"none"`, names will not be sorted inside an import statement.
 
@@ -80,7 +79,7 @@ This is the default sorting rule for both paths and names in JS/TS Import Sorter
 #### `["Aa", "_"]`
 
 - Strings are compared case-insensitively, and upper case goes first in case of a tie.
-- `[`, `\`, `]`, `^`, `_`, `` ` ``(backtick) are behind letters (`[a-zA-Z]`).
+- `[`, `\`, `]`, `^`, `_`, `` ` ``(backtick) are after letters (`[a-zA-Z]`).
 
 This is also widely used, e.g. as the default option (`"case-insensitive"`) in [TSLint Rule: ordered-imports](https://palantir.github.io/tslint/rules/ordered-imports/). A sorted example is `['A', 'a', 'B', 'b', '_']`.
 
@@ -108,7 +107,7 @@ JS/TS Importer Sorter will try to complete sorting rules by appending missing se
 
 For example, `["az", "_"]` will be padded with `"AZ"` in the end, and equals to `["az", "_", "AZ"]`.
 
-But JS/TS Importer Sorter will give up on a rule and use _fall-back rule_ if there is uncertainty. For example, `["az"]` can't be completed as the order between `"_"` and `"AZ"` is unknown.
+But JS/TS Importer Sorter will give up and use _fall-back rule_ if there is uncertainty. For example, `["az"]` can't be completed as the order between `"_"` and `"AZ"` is unknown, hence the _fall-back rule_ (`["AZ", "_", "az"]`) is used.
 
 Here are some incomplete but meaningful rules:
 
@@ -119,10 +118,10 @@ Here are some incomplete but meaningful rules:
 
 ### Overlapped Rule
 
-When segments overlap each other in a rule, the one that appears first takes effect.
+When segments overlap each other, the one that appears first takes effect.
 
 For example, `["aA", "az"]` is equal to `["aA"]` because `"az"` is covered by previous `"aA"`.
 
-`["az", "aA"]` is equal to `["az", "AZ"]` because the lower-case part of `"aA"` is overlapped, but the upper-case part not.
+`["az", "aA"]` is equal to `["az", "AZ"]` because the lower-case part of `"aA"` is overlapped, but not the upper-case part.
 
 JS/TS Importer Sorter tolerates overlapped rules for better user experience but you shouldn't use them in your projects.
