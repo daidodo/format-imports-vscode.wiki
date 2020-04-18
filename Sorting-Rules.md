@@ -41,7 +41,13 @@ And you can also define group level sorting rules which apply to a group and its
 
 ### Sorting Rule
 
-A `SortRule` is essentially an array of **segment**s.
+A `SortRule` is either `"none"`, or an array of **segment**s.
+
+#### `"none"`
+
+If you set `paths` to `"none"`, import statements will not be sorted by their paths.
+
+If you set `names` to `"none"`, names will not be sorted inside an import statement.
 
 #### Segment
 

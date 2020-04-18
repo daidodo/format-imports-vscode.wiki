@@ -29,9 +29,11 @@ It can be `undefined` if you don't want to repeat all patterns already defined i
 
 #### `sort`
 
-Can be [SortRules](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules) or `undefined`.
+Can be [SortRules](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules), `"none"` or `undefined`.
 
 This defines the sorting rules for import paths and names within the group.
+
+If it's `"none"`, it equals to `{ "paths": "none", "names": "none" }`, i.e. neither `paths` nor `names` will be sorted in this group.
 
 If it's `undefined`, this group will inherit sorting rules from its parent group, or the global `sortRules` setting.
 
@@ -382,4 +384,21 @@ Will produce:
 import { A, a } from "a"; // Group "^a" with sorting rule ["AZ", "az"] for names
 
 import { b, B } from "b"; // Fall-back group with sorting rule ["az", "AZ"] for names
+```
+
+#### Ex. 12: Script Group with sorting disabled
+
+```json
+"groupRules": [
+  { "flag": "scripts", "sort": "none" },
+]
+```
+
+Will produce:
+
+```ts
+// Disable sorting for script imports
+import "b";
+import "a";
+import "c";
 ```
