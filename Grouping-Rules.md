@@ -41,7 +41,7 @@ If it's `undefined`, this group will inherit sorting rules from its parent group
 
 Can be an array of grouping rules or `undefined`.
 
-This defines sub-groups as well as their sorting order. Please note there are no blank lines between sub-groups.
+This defines sub-groups as well as their sorting order. Please note there are no blank lines between sub-groups. If you don't want blank lines between groups, you should use sub-groups instead.
 
 It can be `undefined` if you don't need sub-groups and imports within the group will be sorted by [Sorting Rules](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules).
 
