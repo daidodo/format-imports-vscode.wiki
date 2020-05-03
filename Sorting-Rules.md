@@ -1,12 +1,13 @@
+<!-- markdownlint-disable first-line-heading -->
+
 Sorting rules define two things:
 
 - How to sort import paths within a group/sub-group;
-- How to sort imported names within an import statement.
+- How to sort names within an import/export statement.
 
 _Note:_
 
-- _Sorting rules apply only to imports within a group or sub-groups._
-- _The order for groups or sub-groups are defined in `groupRules`. ([Wiki](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules))_
+- _The order between groups or sub-groups are defined in `groupRules`. ([Wiki](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules))_
 
 ```ts
 interface SortRules {
@@ -15,7 +16,7 @@ interface SortRules {
 }
 ```
 
-You can define global sorting rules for all groups in `sortRules`:
+You can define global sorting rules for all groups and exports in `sortRules`:
 
 ```json
 "sortRules": {
@@ -46,7 +47,7 @@ A `SortRule` is either `"none"`, or an array of **segment**s.
 
 If you set `paths` to `"none"`, import statements will not be sorted.
 
-If you set `names` to `"none"`, names will not be sorted inside an import statement.
+If you set `names` to `"none"`, names will not be sorted inside an import/export statement.
 
 #### Segment
 
@@ -103,11 +104,11 @@ A sorted example is `['A', 'B', '_', 'a', 'b']`.
 
 ### Incomplete Rule
 
-JS/TS Importer Sorter will try to complete sorting rules by appending missing segments in the end.
+JS/TS Importer/Export Sorter will try to complete sorting rules by appending missing segments in the end.
 
 For example, `["az", "_"]` will be padded with `"AZ"` in the end, and equals to `["az", "_", "AZ"]`.
 
-But JS/TS Importer Sorter will give up and use _fall-back rule_ if there is uncertainty. For example, `["az"]` can't be completed as the order between `"_"` and `"AZ"` is unknown, hence the _fall-back rule_ (`["AZ", "_", "az"]`) is used.
+But JS/TS Importer/Export Sorter will give up and use _fall-back rule_ if there is uncertainty. For example, `["az"]` can't be completed as the order between `"_"` and `"AZ"` is unknown, hence the _fall-back rule_ (`["AZ", "_", "az"]`) is used.
 
 Here are some incomplete but meaningful rules:
 
@@ -124,4 +125,4 @@ For example, `["aA", "az"]` is equal to `["aA"]` because `"az"` is covered by pr
 
 `["az", "aA"]` is equal to `["az", "AZ"]` because the lower-case part of `"aA"` is overlapped, but not the upper-case part.
 
-JS/TS Importer Sorter tolerates overlapped rules for better user experience but you shouldn't use them in your projects.
+JS/TS Importer/Export Sorter tolerates overlapped rules for better user experience but you shouldn't use them in your projects.

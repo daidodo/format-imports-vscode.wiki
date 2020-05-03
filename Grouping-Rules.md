@@ -1,3 +1,5 @@
+<!-- markdownlint-disable first-line-heading -->
+
 `groupRules` is an array of grouping rules used to group and sort imports.
 
 There are two types of imports following different rules:
