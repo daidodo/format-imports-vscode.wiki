@@ -4,8 +4,8 @@
 
 There are two types of imports following different rules:
 
-- script imports, e.g. `import 'some/scripts'`;
-- non-script imports, e.g. `import React, { FC } from 'react'`.
+- Script imports, e.g. `import 'some/scripts'`;
+- Named (non-script) imports, e.g. `import React, { FC } from 'react'`.
 
 ### Grouping Rule
 
@@ -13,13 +13,19 @@ A grouping rule consists of the following fields:
 
 #### `flag`
 
-Can be `"scripts"` or `undefined`.
+Can be `"scripts"` or `"named"` or `undefined`.
 
 If `flag` is `"scripts"`, then this group accepts only _script_ imports. By default, script imports are in the first group if you don't explicitly define rules for them.
 
-If `flag` is `undefined`, then this group accepts only _non-script imports_ (for top level groups), or inherits from the parent group (for sub-groups).
+If `flag` is `"named"`, then the group accepts only _named_ imports.
 
-_There is a hidden option `"all"` used internally. You shouldn't use it unless you really want to mix script and non-script imports together._
+If `flag` is `undefined`, then:
+
+- If its parent group's `flag` is `"scripts"` or `"named"`, inherit it;
+- Otherwise, if it has sub-groups, use the combined `flag` of all sub-groups.
+- If it has no sub-groups, then set `flag` as `"named"`.
+
+_There is a hidden option `"all"` used internally. You shouldn't use it unless you really want to mix script and named imports together._
 
 #### `regex`
 
@@ -89,7 +95,7 @@ is the same as
 "groupRules": ["abc", {}]
 ```
 
-When `{}` appears on top level, it accepts only _non-script_ imports that don't match any other groups. E.g.
+When `{}` appears on top level, it accepts only _named_ imports that don't match any other groups. E.g.
 
 ```json
 "groupRules": ["^a", {}, "^b"]
@@ -97,9 +103,9 @@ When `{}` appears on top level, it accepts only _non-script_ imports that don't 
 
 means that:
 
-- Non-script imports with path starting with `'a'` belong to the _first_ group.
-- Non-script imports with path starting with `'b'` belong to the _third_ group.
-- Any other non-script imports belong to the _second_ group.
+- Named imports with path starting with `'a'` belong to the _first_ group.
+- Named imports with path starting with `'b'` belong to the _third_ group.
+- Any other named imports belong to the _second_ group.
 
 #### Fall-back Sub-group
 
