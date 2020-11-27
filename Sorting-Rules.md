@@ -2,12 +2,8 @@
 
 Sorting rules define two things:
 
-- How to sort import paths within a group/sub-group;
-- How to sort names within an import/export statement.
-
-_Note:_
-
-- _The order between groups or sub-groups are defined in `groupRules`. ([Wiki](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules))_
+- `paths`: How to compare import paths.
+- `names`: How to compare imported/exported names.
 
 ```ts
 interface SortRules {
@@ -15,6 +11,10 @@ interface SortRules {
   names: SortRule;
 }
 ```
+
+_Note:_
+
+- _The order between groups or sub-groups are defined in `groupRules`. ([Wiki](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules))_
 
 You can define global sorting rules for all groups and exports in `sortRules`:
 
@@ -25,7 +25,7 @@ You can define global sorting rules for all groups and exports in `sortRules`:
 }
 ```
 
-And you can define sorting rules for only one group in `groupRules`:
+And you can define sorting rules for a specific group in `groupRules`:
 
 ```json
 "groupRules": [
@@ -45,9 +45,9 @@ A `SortRule` is either `"none"`, or an array of **segment**s.
 
 #### `"none"`
 
-If you set `paths` to `"none"`, import statements will not be sorted.
+If you set `paths` to `"none"`, import statements will not be sorted if `sortImportsBy` is `"paths"`.
 
-If you set `names` to `"none"`, names will not be sorted inside an import/export statement.
+If you set `names` to `"none"`, names will not be sorted inside an import/export statement, and import statements will not be sorted if `sortImportsBy` is `"names"`.
 
 #### Segment
 

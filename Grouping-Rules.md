@@ -35,6 +35,39 @@ This is the regular expression pattern to match import paths to determine if an 
 
 It can be `undefined` if you don't want to repeat all patterns already defined in `subGroups`, i.e. imports matching one of `subGroups` will fall into this group automatically.
 
+#### `sortImportsBy`
+
+Can be `"paths"` or `"names"` or `undefined`.
+
+This defines the way to sort import statements inside the group.
+
+If it's `undefined`, this group will use its parent group's value, or the global `sortImportsBy` option.
+
+If it's `"paths"`, the import statements will be sorted by their paths, e.g.:
+
+```ts
+import B from "a";
+import A from "b";
+```
+
+The `sort.paths` option will be used to compare the paths.
+
+If it's `"names"`, the import statements will be sorted by its first name, e.g.:
+
+```ts
+import A from "b";
+import B from "a";
+```
+
+The `sort.names` option will be used to compare the names.
+
+_Notes:_
+
+- _Script imports will always be sorted by paths regardless of `sortImportsBy`._
+- _To disable sorting for script imports, you could either:_
+  - _Set the global `sortRules.paths` to `"none"`, or_
+  - _Set `sort.paths` inside this group or its parents to `"none"`._
+
 #### `sort`
 
 Can be [SortRules](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules), `"none"` or `undefined`.
