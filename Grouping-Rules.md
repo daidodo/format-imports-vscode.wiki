@@ -2,30 +2,36 @@
 
 `groupRules` is an array of grouping rules used to group and sort imports.
 
-There are two types of imports following different rules:
+### Types of Imports
 
-- Script imports, e.g. `import 'some/scripts'`;
-- Named (non-script) imports, e.g. `import React, { FC } from 'react'`.
+Imports are classified to the following types:
+
+- `scripts`: Script imports, e.g. `import 'some_scripts'`.
+- `multiple`: Imports with multiple names, e.g. `import A, {B, C} from 'a'` or `import A, * as B from 'a'`.
+- `single`: Imports with single name, e.g. `import A from 'a'` or `import {A} from 'a'`.
+- `namespace`: Namespace imports, e.g. `import * as A from 'a'`.
+- `named`: All `multiple`, `single` and `namespace` combined.
+- `all`: All `scripts` and `named` combined.
+
+_Notes:_
+
+- _The classification is compatible with [ESLint sort-imports](https://eslint.org/docs/rules/sort-imports#membersyntaxsortorder) intentionally, so the results can comply with its rules._
 
 ### Grouping Rule
 
 A grouping rule consists of the following fields:
 
-#### `flag`
+#### `flags`
 
-Can be `"scripts"` or `"named"` or `undefined`.
+Can be any of the above import types, or an array of them, or `undefined`.
 
-If `flag` is `"scripts"`, then this group accepts only _script_ imports. By default, script imports are in the first group if you don't explicitly define rules for them.
+If `flags` is single type or an array of types, this group will accepts imports only of that type(s), subject to other conditions.
 
-If `flag` is `"named"`, then the group accepts only _named_ imports.
+If `flags` is `undefined`, then it'll be inferred from the parent and sub-groups.
 
-If `flag` is `undefined`, then:
+_Notes:_
 
-- If its parent group's `flag` is `"scripts"` or `"named"`, inherit it;
-- Otherwise, if it has sub-groups, use the combined `flag` of all sub-groups.
-- If it has no sub-groups, then set `flag` as `"named"`.
-
-_There is a hidden option `"all"` used internally. You shouldn't use it unless you really want to mix script and named imports together._
+- _Script imports will always be in front of other types of imports by default, unless explicitly defined in sub-groups._
 
 #### `regex`
 
@@ -154,7 +160,7 @@ is equal to
 "groupRules": [{ "regex": "^[ab]", "subGroups": ["^a", {}] }]
 ```
 
-When `{}` appears in `subGroups`, it accepts imports falling into the parent group but none of the other sub-groups. E.g.
+When `{}` appears in `subGroups`, it accepts imports falling into the parent group but none of the rest sub-groups. E.g.
 
 ```json
 "groupRules": [{ "regex": "^[abc]", "subGroups": ["^a", {}, "^b"] }]
@@ -184,18 +190,20 @@ It's still a top level fall-back group but the order of imports is adjusted by `
 
 When there are multiple top level fall-back groups, the first one will win. Similarly, if there are multiple fall-back sub-groups within a group, the first one wins.
 
-#### Fall-back Group for scripts: `{ "flag": "scripts" }`
+#### Fall-back Group for scripts
+
+`{ "flags": "scripts" }`
 
 This fall-back group accepts only script imports that don't fall into any other groups. All other features from `{}` apply to it except one: it's at the beginning by default. E.g.:
 
 ```json
-"groupRules": [{ "flag": "scripts", "regex": "^a" }]
+"groupRules": [{ "flags": "scripts", "regex": "^a" }]
 ```
 
 is the same as
 
 ```json
-"groupRules": [{ "flag": "scripts" }, { "flag": "scripts", "regex": "^a" }]
+"groupRules": [{ "flags": "scripts" }, { "flags": "scripts", "regex": "^a" }]
 ```
 
 which means:
@@ -206,16 +214,16 @@ which means:
 Also a fall-back sub-group is implicitly created in the following example and it's at the _beginning_:
 
 ```json
-"groupRules": [{ "flag": "scripts", "regex": "^[ab]", "subGroups": ["^a"] }]
+"groupRules": [{ "flags": "scripts", "regex": "^[ab]", "subGroups": ["^a"] }]
 ```
 
 is the same as
 
 ```json
-"groupRules": [{ "flag": "scripts", "regex": "^[ab]", "subGroups": [{}, "^a"] }]
+"groupRules": [{ "flags": "scripts", "regex": "^[ab]", "subGroups": [{}, "^a"] }]
 ```
 
-_Note: A sub-group inherits `flag` from its parent if `flag` is `undefined`._
+_Note: A sub-group inherits `flags` from its parent if `flags` is `undefined`._
 
 ### Examples
 
@@ -331,8 +339,8 @@ _Note:_
 
 ```json
 "groupRules": [
-  { "flag": "scripts", "regex": "^b" },
-  { "flag": "scripts", "regex": "^a" }
+  { "flags": "scripts", "regex": "^b" },
+  { "flags": "scripts", "regex": "^a" }
 ]
 ```
 
@@ -352,9 +360,9 @@ _Note: Fall-back group for scripts is at the beginning by default._
 
 ```json
 "groupRules": [
-  { "flag": "scripts", "regex": "^b" },
-  { "flag": "scripts" },
-  { "flag": "scripts", "regex": "^a" }
+  { "flags": "scripts", "regex": "^b" },
+  { "flags": "scripts" },
+  { "flags": "scripts", "regex": "^a" }
 ]
 ```
 
@@ -372,8 +380,8 @@ import "axx"; // Group "^a"
 
 ```json
 "groupRules": [
-  { "flag": "scripts", "subGroups":["^b", "^a"] },
-  { "flag": "scripts", "regex": "^c" }
+  { "flags": "scripts", "subGroups":["^b", "^a"] },
+  { "flags": "scripts", "regex": "^c" }
 ]
 ```
 
@@ -391,7 +399,7 @@ import "cxx"; // Group "^c"
 
 ```json
 "groupRules": [
-  { "flag": "scripts", "regex": "^[ab]", "subGroups":["^a"] },
+  { "flags": "scripts", "regex": "^[ab]", "subGroups":["^a"] },
 ]
 ```
 
@@ -431,7 +439,7 @@ import { b, B } from "b"; // Fall-back group with sorting rule ["az", "AZ"] for 
 
 ```json
 "groupRules": [
-  { "flag": "scripts", "sort": "none" },
+  { "flags": "scripts", "sort": "none" },
 ]
 ```
 
