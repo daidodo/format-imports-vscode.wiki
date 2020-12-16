@@ -99,6 +99,7 @@ _import-sorter.json_:
 Without ESLint sort-import rules, imports would be formatted as:
 
 ```ts
+// Group ["^a", "^b"]
 import A from "a"; // Sub-group "^a"
 import { B, C } from "ab";
 import { D, E } from "b"; // Sub-group "^b"
@@ -125,6 +126,7 @@ _.eslintrc.json_:
 The result would be:
 
 ```ts
+// Group ["^a", "^b"]
 import { B, C } from "ab"; // Sub-group "multiple"
 import { D, E } from "b";
 import A from "a"; // Sub-group "single"
