@@ -1,4 +1,8 @@
-Welcome to the JS/TS Import Sorter wiki!
+# JS/TS Import/Export Sorter
 
-* [Grouping Rules](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules)
-* [Sorting Rules](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules)
+Welcome to the wiki!
+
+- [Grouping Rules](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules)
+- [Sorting Rules](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules)
+
+- [ESLint Compatibility](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility)
