@@ -1,10 +1,11 @@
 # ESLint Compatibility
 
-From v4.1.0, [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) is able to format the code in the way compatible to [ESLint](https://eslint.org/).
+From v4.1.0, [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) is able to format the code in the way compatible to [ESLint](https://eslint.org/) and plugins rules.
 
 Currently, the supported rules are:
 
-- [Import Sorting (sort-imports)](https://eslint.org/docs/rules/sort-imports)
+- [sort-imports](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility#import-sorting-sort-imports)
+- [import/newline-after-import](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md)
 
 For it to work, you need to make sure that:
 
@@ -16,7 +17,7 @@ The options of ESLint rules might conflict with user configurations from the ext
 
 Here is how ESLint rule options are translated to [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) configurations.
 
-## Import Sorting (sort-imports)
+## sort-imports
 
 [Rule details](https://eslint.org/docs/rules/sort-imports#rule-details):
 
@@ -222,6 +223,8 @@ The result would be:
 ```ts
 import { _, a, A } from "x";
 ```
+
+## import/newline-after-import
 
 ## Limitations
 
