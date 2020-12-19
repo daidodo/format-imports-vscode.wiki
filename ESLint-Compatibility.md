@@ -5,7 +5,7 @@ From v4.1.0, [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/i
 Currently, the supported rules are:
 
 - [sort-imports](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility#import-sorting-sort-imports)
-- [import/newline-after-import](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md)
+- [import/newline-after-import](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility#importnewline-after-import)
 
 For it to work, you need to make sure that:
 
@@ -172,59 +172,47 @@ _import-sorter.json_:
 }
 ```
 
-Without ESLint sort-imports rules, the imports would be formatted as:
-
 ```ts
+// "sort-imports": "off"
 import { a, _, A } from "x";
-```
 
-When configuring ESLint with:
-
-_.eslintrc.json_:
-
-```json
-{
-  "rules": {
-    "sort-imports": [
-      "warn",
-      {
-        "ignoreCase": false
-      }
-    ]
-  }
-}
-```
-
-The result would be:
-
-```ts
+// "sort-imports": ["warn", { "ignoreCase": false }]
 import { A, _, a } from "x";
-```
 
-When configuring ESLint with:
-
-_.eslintrc.json_:
-
-```json
-{
-  "rules": {
-    "sort-imports": [
-      "warn",
-      {
-        "ignoreCase": true
-      }
-    ]
-  }
-}
-```
-
-The result would be:
-
-```ts
+// "sort-imports": ["warn", { "ignoreCase": true }]
 import { _, a, A } from "x";
 ```
 
 ## import/newline-after-import
+
+[Rule details](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md):
+
+> Enforces having one or more empty lines after the last top-level import statement or require call.
+
+If enabled, the empty lines after all import statements will be defined by its `count` option instead of `emptyLinesAfterAllImports` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+
+For example,
+
+_import-sorter.json_:
+
+```json
+{
+  "emptyLinesAfterAllImports": 1
+}
+```
+
+```ts
+// "import/newline-after-import": "off"
+import A from "a";
+
+const a = new A();
+
+// "import/newline-after-import": ["error", { "count": 2 }]
+import A from "a";
+
+
+const a = new A();
+```
 
 ## Limitations
 
