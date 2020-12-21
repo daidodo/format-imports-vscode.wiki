@@ -6,11 +6,12 @@ Currently, the supported rules are:
 
 - [sort-imports](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility#import-sorting-sort-imports)
 - [import/newline-after-import](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility#importnewline-after-import)
+- [import/no-useless-path-segments](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility#importno-useless-path-segments)
 
-For it to work, you need to make sure that:
+For it to work, you need to ensure that:
 
 - ESLint is installed and properly configured.
-- The file to format is not ignored/excluded by ESLint or this extension.
+- The file to format is not ignored/excluded by ESLint or the extension.
 - The ESLint rules are in effect, i.e. either `"warn"` or `"error"` level.
 
 The options of ESLint rules might conflict with user configurations from the extension. In this case, ESLint rules will win to avoid lint errors.
@@ -215,6 +216,36 @@ const a = new A();
 ```
 
 ## import/no-useless-path-segments
+
+[Rule details](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md):
+
+> Use this rule to prevent unnecessary path segments in import and require statements.
+
+When enabled, useless ending slash (`/`) will be removed when normalizing import and export paths.
+
+If [noUselessIndex](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#nouselessindex) is set to `true`, useless ending `index` (and `index.js[x]/ts[x]`) will also be removed.
+
+For example:
+
+```ts
+// "import/no-useless-path-segments": "off"
+import "a/b/";
+import A from "./";
+import B from "../";
+import { C } from "./c/index";
+
+// "import/no-useless-path-segments": ["error", { "noUselessIndex": false }]
+import "a/b";
+import A from ".";
+import B from "..";
+import { C } from "./c/index";
+
+// "import/no-useless-path-segments": ["error", { "noUselessIndex": true }]
+import "a/b";
+import A from ".";
+import B from "..";
+import { C } from "./c";
+```
 
 ## Limitations
 
