@@ -214,6 +214,8 @@ import A from "a";
 const a = new A();
 ```
 
+## import/no-useless-path-segments
+
 ## Limitations
 
 Currently, the inline [ESLint disable/enable comments](https://eslint.org/docs/user-guide/configuring#disabling-rules-with-inline-comments) are not recognized by [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter), while [ignored files and directories](https://eslint.org/docs/user-guide/configuring#ignoring-files-and-directories) are properly handled.
