@@ -221,11 +221,20 @@ const a = new A();
 
 > Use this rule to prevent unnecessary path segments in import and require statements.
 
-When enabled, useless ending slash (`/`) will be removed when normalizing import and export paths.
+When enabled, useless ending slash (`/`) will be removed when normalizing import and export paths, regardless of `removeLastSlashInPath` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
 
-If [noUselessIndex](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#nouselessindex) is set to `true`, useless ending `index` (and `index.js[x]/ts[x]`) will also be removed.
+If [noUselessIndex](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#nouselessindex) is set to `true`, useless ending `index` (and `index.js[x]/ts[x]`) will also be removed, regardless of `removeLastIndexInPath` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
 
 For example:
+
+_import-sorter.json_:
+
+```json
+{
+  "removeLastSlashInPath": false,
+  "removeLastIndexInPath": false
+}
+```
 
 ```ts
 // "import/no-useless-path-segments": "off"
@@ -246,6 +255,10 @@ import A from ".";
 import B from "..";
 import { C } from "./c";
 ```
+
+_Notes_:
+
+- CommonJS imports are NOT supported regardless of [commonjs](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md#commonjs) option.
 
 ## Limitations
 
