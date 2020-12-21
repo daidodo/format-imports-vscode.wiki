@@ -190,7 +190,7 @@ import { _, a, A } from "x";
 
 > Enforces having one or more empty lines after the last top-level import statement or require call.
 
-If enabled, the empty lines after all import statements will be defined by its `count` option instead of `emptyLinesAfterAllImports` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
+If enabled, the empty lines after the last import statement will be defined by its `count` option instead of `emptyLinesAfterAllImports` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
 
 For example,
 
