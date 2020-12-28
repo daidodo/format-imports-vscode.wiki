@@ -69,10 +69,7 @@ The `sort.names` option will be used to compare the names.
 
 _Notes:_
 
-- _Script imports will always be sorted by paths regardless of `sortImportsBy`._
-- _To disable sorting for script imports, you could either:_
-  - _Set the global `sortRules.paths` to `"none"`, or_
-  - _Set `sort.paths` inside this group or its parents to `"none"`._
+- _Script imports will NOT be sorted regardless of `sortImportsBy`._
 
 #### `sort`
 
@@ -84,6 +81,10 @@ If it's `"none"`, it equals to `{ "paths": "none", "names": "none" }`, i.e. neit
 
 If it's `undefined`, this group will inherit sorting rules from its parent group, or the global `sortRules` setting.
 
+_Notes:_
+
+- _Script imports will NOT be sorted regardless of `sort` or global `sortRules`._
+
 #### `subGroups`
 
 Can be an array of grouping rules or `undefined`.
@@ -91,6 +92,21 @@ Can be an array of grouping rules or `undefined`.
 This defines sub-groups as well as their sorting order. Please note there are NO blank lines between sub-groups.
 
 It can be `undefined` if you don't need sub-groups.
+
+You can define `subGroups` for script imports and that's the only way to re-order them. For example,
+
+```json
+{
+  "groupRules": [{"flags": "script", "subGroups": ["^b", "^a"]}]
+}
+```
+
+Will produce:
+
+```ts
+import 'b'; // Sub-group "^b"
+import 'a'; // Sub-group "^a"
+```
 
 ### Abbreviation
 
@@ -194,7 +210,7 @@ When there are multiple top level fall-back groups, the first one will win. Simi
 
 `{ "flags": "scripts" }`
 
-This fall-back group accepts only script imports that don't fall into any other groups. All other features from `{}` apply to it except one: it's at the beginning by default. E.g.:
+This fall-back group accepts only script imports that don't fall into any other groups. It's at the beginning by default. E.g.:
 
 ```json
 "groupRules": [{ "flags": "scripts", "regex": "^a" }]
@@ -347,7 +363,7 @@ _Note:_
 Will produce:
 
 ```typescript
-import "cxx"; // Fall-back group
+import "xxx"; // Fall-back group
 
 import "bxx"; // Group "^b"
 
@@ -371,7 +387,7 @@ Will produce:
 ```typescript
 import "bxx"; // Group "^b"
 
-import "cxx"; // Fall-back group
+import "xxx"; // Fall-back group
 
 import "axx"; // Group "^a"
 ```
@@ -406,7 +422,7 @@ import "cxx"; // Group "^c"
 Will produce:
 
 ```typescript
-import "cxx"; // Fall-back group for scripts
+import "xxx"; // Fall-back group for scripts
 
 // Group "^[ab]"
 import "bxx"; // Fall-back sub-group for scripts
@@ -433,21 +449,4 @@ Will produce:
 import { A, a } from "a"; // Group "^a" with sorting rule ["AZ", "az"] for names
 
 import { b, B } from "b"; // Fall-back group with sorting rule ["az", "AZ"] for names
-```
-
-#### Ex. 12: Script Group with sorting disabled
-
-```json
-"groupRules": [
-  { "flags": "scripts", "sort": "none" },
-]
-```
-
-Will produce:
-
-```ts
-// Disable sorting for script imports
-import "b";
-import "a";
-import "c";
 ```

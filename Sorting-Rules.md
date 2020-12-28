@@ -15,6 +15,7 @@ interface SortRules {
 _Note:_
 
 - _The order between groups or sub-groups are defined in `groupRules`. ([Wiki](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules))_
+- _Script imports will NOT be sorted regardless of `SortRules`._
 
 You can define global sorting rules for all groups and exports in `sortRules`:
 
@@ -65,8 +66,6 @@ The segments used in `sortRules` implicitly decide whether to compare strings ca
 
 - `"az"` or `"AZ"`: Compare strings _case-sensitively_;
 - `"aA"` or `"Aa"`: Compare strings _case-insensitively_;
-
-When there is a conflict, the one appears first dominates.
 
 ### Some Examples
 
