@@ -4,6 +4,7 @@ From v4.1.0, [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/i
 
 ## Table of contents
 
+<!--Updated via `gh-md-toc --insert ./ESLint-Compatibility.md`-->
 <!--ts-->
 
 - [Introduction](#introduction)

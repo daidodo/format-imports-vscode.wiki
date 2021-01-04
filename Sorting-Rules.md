@@ -4,6 +4,7 @@ You can customize sorting rules for all imports and exports, or imports within a
 
 ## Table of Content
 
+<!--Updated via `gh-md-toc --insert ./Sorting-Rules.md`-->
 <!--ts-->
 
 - [Introduction](#introduction)

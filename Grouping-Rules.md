@@ -4,6 +4,7 @@ JS/TS Import/Export Sorter can put imports into different groups separated by em
 
 ## Table of Content
 
+<!--Updated via `gh-md-toc --insert ./Grouping-Rules.md`-->
 <!--ts-->
 
 - [Types of Imports](#types-of-imports)
