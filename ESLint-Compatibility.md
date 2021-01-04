@@ -2,11 +2,30 @@
 
 From v4.1.0, [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) is able to format the code in the way compatible to [ESLint](https://eslint.org/) and plugins rules.
 
+## Table of contents
+
+<!--ts-->
+
+- [Introduction](#introduction)
+- [sort-imports](#sort-imports)
+  - [ignoreDeclarationSort and ignoreMemberSort](#ignoredeclarationsort-and-ignoremembersort)
+  - [allowSeparatedGroups and memberSyntaxSortOrder](#allowseparatedgroups-and-membersyntaxsortorder)
+  - [ignoreCase](#ignorecase)
+- [import/newline-after-import](#importnewline-after-import)
+- [import/no-useless-path-segments](#importno-useless-path-segments)
+- [Limitations](#limitations)
+
+<!-- Added by: zddai, at: Mon Jan  4 10:37:04 GMT 2021 -->
+
+<!--te-->
+
+## Introduction
+
 Currently, the supported rules are:
 
-- [sort-imports](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility#import-sorting-sort-imports)
-- [import/newline-after-import](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility#importnewline-after-import)
-- [import/no-useless-path-segments](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility#importno-useless-path-segments)
+- [sort-imports](#import-sorting-sort-imports)
+- [import/newline-after-import](#importnewline-after-import)
+- [import/no-useless-path-segments](#importno-useless-path-segments)
 
 For it to work, you need to ensure that:
 
@@ -24,7 +43,7 @@ Here is how ESLint rule options are translated to [JS/TS Import/Export Sorter](h
 
 > This rule checks all import declarations and verifies that all imports are first sorted by the used member syntax and then alphabetically by the first member or alias name.
 
-### [ignoreDeclarationSort](https://eslint.org/docs/rules/sort-imports#ignoredeclarationsort) and [ignoreMemberSort](https://eslint.org/docs/rules/sort-imports#ignoremembersort)
+### `ignoreDeclarationSort` and `ignoreMemberSort`
 
 If `ignoreDeclarationSort` is `false`, imports will be grouped and sorted based on `allowSeparatedGroups` and `memberSyntaxSortOrder` options. The groups and sub-groups config from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) might be disregarded in some situations as described in the next section.
 
@@ -32,7 +51,7 @@ If either `ignoreMemberSort` or `ignoreDeclarationSort` is `false`, binding name
 
 If both `ignoreMemberSort` and `ignoreDeclarationSort` are `true`, no changes to [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) config.
 
-### [allowSeparatedGroups](https://eslint.org/docs/rules/sort-imports#allowseparatedgroups) and [memberSyntaxSortOrder](https://eslint.org/docs/rules/sort-imports#membersyntaxsortorder)
+### `allowSeparatedGroups` and `memberSyntaxSortOrder`
 
 If `allowSeparatedGroups` is `false`, all imports will be grouped by `memberSyntaxSortOrder` instead of `groupRules` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter), and then sorted by the first binding names or alias regardless of `sortImportsBy` from [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter).
 
@@ -134,7 +153,7 @@ import { D, E } from "b";
 import A from "a"; // Sub-group "single"
 ```
 
-#### [memberSyntaxSortOrder](https://eslint.org/docs/rules/sort-imports#membersyntaxsortorder) Translation
+#### `memberSyntaxSortOrder` Translation
 
 The translation from a `memberSyntaxSortOrder` item to a [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/items?itemName=dozerg.tsimportsorter) group/sub-group is as follows:
 
@@ -155,7 +174,7 @@ The translation from a `memberSyntaxSortOrder` item to a [JS/TS Import/Export So
   import { B } from "b";
   ```
 
-### [ignoreCase](https://eslint.org/docs/rules/sort-imports#ignorecase)
+### `ignoreCase`
 
 If `false`, the global `sortRules.names` and all groups' `sort.names` will be replaced with `["AZ", "_", "az"]`.
 

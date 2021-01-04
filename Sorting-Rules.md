@@ -1,4 +1,29 @@
-<!-- markdownlint-disable first-line-heading -->
+# Sorting Rules
+
+You can customize sorting rules for all imports and exports, or imports within a group
+
+## Table of Content
+
+<!--ts-->
+
+- [Introduction](#introduction)
+- [Sorting Rule](#sorting-rule)
+  - ["none"](#none)
+  - [Segment](#segment)
+  - [Case Sensitivity](#case-sensitivity)
+- [Some Examples](#some-examples)
+  - [["_", "aA"]](#\_-aa)
+  - [["Aa", "_"]](#aa-\_)
+  - [["az", "_", "AZ"]](#az-\_-az)
+  - [["AZ", "_", "az"]](#az-\_-az-1)
+- [Incomplete Rules](#incomplete-rules)
+- [Overlapped Rules](#overlapped-rules)
+
+<!-- Added by: zddai, at: Mon Jan  4 10:48:50 GMT 2021 -->
+
+<!--te-->
+
+## Introduction
 
 Sorting rules define two things:
 
@@ -40,17 +65,17 @@ And you can define sorting rules for a specific group in `groupRules`:
 ]
 ```
 
-### Sorting Rule
+## Sorting Rule
 
 A `SortRule` is either `"none"`, or an array of **segment**s.
 
-#### `"none"`
+### `"none"`
 
 If you set `paths` to `"none"`, import statements will not be sorted if `sortImportsBy` is `"paths"`.
 
 If you set `names` to `"none"`, names will not be sorted inside an import/export statement, and import statements will not be sorted if `sortImportsBy` is `"names"`.
 
-#### Segment
+### Segment
 
 A segment is a collection of characters with a sorting rule. Currently, there are 5 predefined segments:
 
@@ -60,37 +85,37 @@ A segment is a collection of characters with a sorting rule. Currently, there ar
 - `"Aa"`: Both case letters (`[a-zA-Z]`) sorted case-insensitively and upper case first in case of a tie (`'A' < 'a' < 'B' < 'b' < ...`).
 - `"_"` - Chars of ASCII from 91 to 96, i.e. `[`, `\`, `]`, `^`, `_`, `` ` ``(backtick), sorted alphabetically.
 
-#### Case Sensitivity
+### Case Sensitivity
 
 The segments used in `sortRules` implicitly decide whether to compare strings case-sensitively or -insensitively:
 
 - `"az"` or `"AZ"`: Compare strings _case-sensitively_;
 - `"aA"` or `"Aa"`: Compare strings _case-insensitively_;
 
-### Some Examples
+## Some Examples
 
-#### `["_", "aA"]`
+### `["_", "aA"]`
 
 - Strings are compared case-insensitively, and lower case goes first in case of a tie.
 - `[`, `\`, `]`, `^`, `_`, `` ` ``(backtick) are in front of letters (`[a-zA-Z]`).
 
 This is the default sorting rule for both paths and names in JS/TS Import Sorter. A sorted example is `['_', 'a', 'A', 'b', 'B']`.
 
-#### `["Aa", "_"]`
+### `["Aa", "_"]`
 
 - Strings are compared case-insensitively, and upper case goes first in case of a tie.
 - `[`, `\`, `]`, `^`, `_`, `` ` ``(backtick) are after letters (`[a-zA-Z]`).
 
 This is also widely used, e.g. as the default option (`"case-insensitive"`) in [TSLint Rule: ordered-imports](https://palantir.github.io/tslint/rules/ordered-imports/). A sorted example is `['A', 'a', 'B', 'b', '_']`.
 
-#### `["az", "_", "AZ"]`
+### `["az", "_", "AZ"]`
 
 - Strings are compared case-sensitively, and lower-case letters (`[a-z]`) are in front of upper-case letters (`[A-Z]`).
 - `[`, `\`, `]`, `^`, `_`, `` ` ``(backtick) are behind lower-case letters and before upper-case letters.
 
 This corresponds to `"lowercase-first"` in [TSLint Rule: ordered-imports](https://palantir.github.io/tslint/rules/ordered-imports/). A sorted example is `['a', 'b', '_', 'A', 'B']`.
 
-#### `["AZ", "_", "az"]`
+### `["AZ", "_", "az"]`
 
 - Strings are compared case-sensitively, and upper-case letters (`[A-Z]`) are in front of lower-case letters (`[a-z]`).
 - `[`, `\`, `]`, `^`, `_`, `` ` ``(backtick) are behind upper-case letters and before lower-case letters.
@@ -101,7 +126,7 @@ This is also the **fall-back rule** for `undefined`, `null`, `[]` or any malform
 
 A sorted example is `['A', 'B', '_', 'a', 'b']`.
 
-### Incomplete Rule
+## Incomplete Rules
 
 JS/TS Importer/Export Sorter will try to complete sorting rules by appending missing segments in the end.
 
@@ -116,7 +141,7 @@ Here are some incomplete but meaningful rules:
 - `["Aa"]` => `["Aa", "_"]`
 - `["aA"]` => `["aA", "_"]`
 
-### Overlapped Rule
+## Overlapped Rules
 
 When segments overlap each other, the one that appears first takes effect.
 
