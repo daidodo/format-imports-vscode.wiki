@@ -1,6 +1,6 @@
 # Sorting Rules
 
-You can customize sorting rules for all imports and exports, or imports within a group
+You can customize sorting rules for all imports and exports, or imports within a group.
 
 ## Table of Content
 
@@ -18,8 +18,6 @@ You can customize sorting rules for all imports and exports, or imports within a
   - [["AZ", "_", "az"]](#az-\_-az-1)
 - [Incomplete Rules](#incomplete-rules)
 - [Overlapped Rules](#overlapped-rules)
-
-<!-- Added by: zddai, at: Mon Jan  4 10:48:50 GMT 2021 -->
 
 <!--te-->
 

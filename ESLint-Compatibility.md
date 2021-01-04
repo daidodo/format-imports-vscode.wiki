@@ -15,8 +15,6 @@ From v4.1.0, [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/i
 - [import/no-useless-path-segments](#importno-useless-path-segments)
 - [Limitations](#limitations)
 
-<!-- Added by: zddai, at: Mon Jan  4 10:37:04 GMT 2021 -->
-
 <!--te-->
 
 ## Introduction

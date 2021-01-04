@@ -32,8 +32,6 @@ JS/TS Import/Export Sorter can put imports into different groups separated by em
   - [Ex. 10: Fall-back sub-group for scripts](#ex-10-fall-back-sub-group-for-scripts)
   - [Ex. 11: Group with custom sorting rules](#ex-11-group-with-custom-sorting-rules)
 
-<!-- Added by: zddai, at: Mon Jan  4 10:45:11 GMT 2021 -->
-
 <!--te-->
 
 ## Types of Imports
