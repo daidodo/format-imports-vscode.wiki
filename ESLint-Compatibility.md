@@ -22,9 +22,9 @@ From v4.1.0, [JS/TS Import/Export Sorter](https://marketplace.visualstudio.com/i
 
 Currently, the supported rules are:
 
-- [sort-imports](#import-sorting-sort-imports)
-- [import/newline-after-import](#importnewline-after-import)
-- [import/no-useless-path-segments](#importno-useless-path-segments)
+- [sort-imports](https://eslint.org/docs/rules/sort-imports)
+- [import/newline-after-import](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/newline-after-import.md)
+- [import/no-useless-path-segments](https://github.com/benmosher/eslint-plugin-import/blob/master/docs/rules/no-useless-path-segments.md)
 
 For it to work, you need to ensure that:
 
