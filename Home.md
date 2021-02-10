@@ -2,7 +2,6 @@
 
 Welcome to the wiki!
 
-- [Grouping Rules](https://github.com/daidodo/tsimportsorter/wiki/Grouping-Rules)
-- [Sorting Rules](https://github.com/daidodo/tsimportsorter/wiki/Sorting-Rules)
+JS/TS Import/Export Sorter is implemented on top of [Format-Import](https://github.com/daidodo/format-imports) APIs. Please refer to its wikis for more info:
 
-- [ESLint Compatibility](https://github.com/daidodo/tsimportsorter/wiki/ESLint-Compatibility)
+- [Format-Import Wiki](https://github.com/daidodo/format-imports/wiki/Home)
